@@ -1,5 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
+## [6.17.2] - 2026-11-30
+
+### Fixed
+- Overlay in-app campaigns with multiple event triggers now evaluate expressions only on the trigger that matches the incoming event.
+
+### Changed
+- BouncyCastle (`org.bouncycastle:bcprov-jdk15to18`) updated from 1.84 to 1.87. Fixes CVE-2026-8763 (X.509 Name Constraints bypass) and CVE-2026-13506 (ASN.1 parsing DoS) reported for 1.84.
+
 ## [6.17.1] - 2026-10-26
 
 ### Fixed

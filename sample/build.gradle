@@ -13,8 +13,8 @@ android {
         targetSdkVersion 34
         applicationId "com.synerise.sample"
 
-        versionCode 401
-        versionName "6.17.1"
+        versionCode 402
+        versionName "6.17.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
     }
@@ -83,7 +83,7 @@ android {
 
 ext {
     daggerVersion = '2.16'
-    syneriseVersion = '6.17.1'
+    syneriseVersion = '6.17.2'
 }
 
 dependencies {
