@@ -1,5 +1,14 @@
 # Changelog
 All notable changes to this project will be documented in this file.
+## [6.17.3] - 2026-12-21
+
+### Fixed
+- Fixed a crash (`NullPointerException`) in the in-app definitions check when the SDK was initialized off the main thread.
+- An overlay in-app message that opened another screen through a deep link or URL without closing no longer blocks later overlay in-app messages. The hidden message is now closed with `inApp.discard` (`closedBy: "sdk.hiddenBehindAnotherScreen"`) when the next one is triggered.
+
+### Changed
+- In-app message definitions are now also refreshed in the foreground every `maxDefinitionUpdateIntervalLimit` (10 minutes by default), as in the iOS SDK.
+
 ## [6.17.2] - 2026-11-30
 
 ### Fixed

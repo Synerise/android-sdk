@@ -62,6 +62,7 @@
     <string name="inline_inapp_set_component_size">Inline InApp — setComponentSize</string>
     <string name="inline_inapp_search">Search Test (native + inline lag)</string>
     <string name="inline_inapp_deeplink_target">Deeplink Target</string>
+    <string name="inline_inapp_deeplink_target_send_overlay_trigger">Send overlay trigger (overlay.test)</string>
     <string name="inline_inapp_url_actions">URL / Deeplink actions (listener fallback)</string>
     <string name="inline_inapp_url_actions_instructions">Placement \'demand\' (CAMPAIGN 5) — its creative calls SRInApp.openUrl and SRInApp.openDeeplink. Pick the listener mode FIRST, then press render(): the SDK captures the listeners while the campaign renders, so a mode change only affects the next render. Chain: OnInlineInAppListener wins → otherwise OnInjectorListener → otherwise the SDK opens the browser / deep-link Intent itself. URLs are logged with UTM appended, deep links are logged raw.</string>
     <string name="inline_inapp_url_actions_render">render() (ON_DEMAND)</string>
