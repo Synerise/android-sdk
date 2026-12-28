@@ -78,6 +78,14 @@
     <string name="push_registration_background_retry">PUSH REGISTRATION BACKGROUND RETRY</string>
     <string name="push_registration_background_retry_register_button">Register for push</string>
     <string name="push_registration_background_retry_hint">Tap offline to see backgroundRetryScheduled=true, then restore the network and watch logcat for BackgroundRetryWorker.</string>
+    <string name="ai_assistant">AI ASSISTANT</string>
+    <string name="ai_assistant_chat">1. Chat</string>
+    <string name="ai_assistant_conversations">2. Conversations</string>
+    <string name="ai_assistant_two_chats">3. Two Conversations</string>
+    <string name="ai_assistant_client_context">4. Client Context</string>
+    <string name="ai_assistant_inapp_bridge">5. In-App Bridge</string>
+    <string name="ai_assistant_inline_chat">6. Inline Chat</string>
+    <string name="ai_assistant_verification">7. Verification</string>
     <string name="fix_verification_section_priority_title">1. Priority-sort NPE (inline)</string>
     <string name="fix_verification_section_priority_instructions">Set up a placement with ≥2 inline campaigns, one WITHOUT priority. PASS = onLoaded (highest-priority campaign wins, no-priority one is skipped/last). Pre-fix FAIL = onFailed \'Pipeline error: null\'.</string>
     <string name="fix_verification_priority_key_hint">placementKey (≥2 campaigns, one without priority)</string>

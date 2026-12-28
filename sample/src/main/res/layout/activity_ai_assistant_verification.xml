@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/include_app_bar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_content">
+
+            <EditText
+                android:id="@+id/input_account_a_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Account A email (C2, D3, C1)"
+                android:importantForAutofill="no"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:saveEnabled="false" />
+
+            <EditText
+                android:id="@+id/input_account_a_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Account A password"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:saveEnabled="false" />
+
+            <EditText
+                android:id="@+id/input_account_b_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Account B email (C1)"
+                android:importantForAutofill="no"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:saveEnabled="false" />
+
+            <EditText
+                android:id="@+id/input_account_b_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Account B password"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:saveEnabled="false" />
+
+            <EditText
+                android:id="@+id/input_assistant_id_a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="assistant id A (T8, optional)"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1" />
+
+            <EditText
+                android:id="@+id/input_assistant_id_b"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="assistant id B (T8, optional)"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_run_all"
+                    style="@style/Widget.AppCompat.Button.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Run all" />
+
+                <Button
+                    android:id="@+id/btn_copy_log"
+                    style="@style/Widget.AppCompat.Button.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Copy log" />
+
+                <Button
+                    android:id="@+id/btn_clear_log"
+                    style="@style/Widget.AppCompat.Button.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Clear log" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/scenario_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <ScrollView
+        android:id="@+id/scroll_log"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#F2F2F2">
+
+        <TextView
+            android:id="@+id/text_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:padding="8dp"
+            android:textIsSelectable="true"
+            android:textSize="11sp" />
+
+    </ScrollView>
+
+</LinearLayout>

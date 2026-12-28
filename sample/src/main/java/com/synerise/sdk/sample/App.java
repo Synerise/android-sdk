@@ -130,12 +130,16 @@ public class App extends MultiDexApplication
         InjectorActionHandler.setOnInjectorListener(new OnInjectorListener() {
             @Override
             public void onOpenUrl(SyneriseSource source, String url) {
-
+                if (source == SyneriseSource.AI_ASSISTANT) {
+                    OnInjectorListener.super.onOpenUrl(source, url);
+                }
             }
 
             @Override
             public void onDeepLink(SyneriseSource source, String deepLink) {
-
+                if (source == SyneriseSource.AI_ASSISTANT) {
+                    OnInjectorListener.super.onDeepLink(source, deepLink);
+                }
             }
         });
     }

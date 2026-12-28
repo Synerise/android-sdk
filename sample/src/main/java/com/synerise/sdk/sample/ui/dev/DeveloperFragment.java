@@ -15,6 +15,7 @@ import android.widget.TextView;
 import com.synerise.sdk.core.Synerise;
 import com.synerise.sdk.sample.BuildConfig;
 import com.synerise.sdk.sample.R;
+import com.synerise.sdk.sample.ui.dev.aiassistant.AiAssistantActivity;
 import com.synerise.sdk.sample.ui.dev.client.ClientApiActivity;
 import com.synerise.sdk.sample.ui.dev.client.PushRegistrationBackgroundRetryActivity;
 import com.synerise.sdk.sample.ui.dev.content.ContentApiActivity;
@@ -51,6 +52,7 @@ public class DeveloperFragment extends BaseDevFragment {
                 .setOnClickListener(v -> startActivity(PromotionsApiActivity.createIntent(activity)));
             view.findViewById(R.id.injector_api).setOnClickListener(v -> startActivity(InjectorApiActivity.createIntent(activity)));
             view.findViewById(R.id.inline_inapp_api).setOnClickListener(v -> startActivity(InlineInAppActivity.createIntent(activity)));
+            view.findViewById(R.id.ai_assistant).setOnClickListener(v -> startActivity(AiAssistantActivity.createIntent(activity)));
             view.findViewById(R.id.inapps).setOnClickListener(v -> startActivity(InAppsActivity.createIntent(activity)));
             view.findViewById(R.id.reset).setOnClickListener(v -> {
                 ActivityManager activityManager = ((ActivityManager) activity.getSystemService(ACTIVITY_SERVICE));

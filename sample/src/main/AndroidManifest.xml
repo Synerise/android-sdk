@@ -206,6 +206,35 @@
             android:name=".ui.dev.inapp.InAppUrlActionsActivity"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".ui.dev.aiassistant.AiAssistantActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.dev.aiassistant.AiAssistantChatActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.dev.aiassistant.AiAssistantConversationsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.dev.aiassistant.AiAssistantTwoChatsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.dev.aiassistant.AiAssistantClientContextActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.dev.aiassistant.AiAssistantInAppBridgeActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.dev.aiassistant.AiAssistantInlineChatActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.dev.aiassistant.AiAssistantVerificationActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ui.dev.promotions.PromotionsApiActivity"
             android:screenOrientation="portrait" />
         <activity

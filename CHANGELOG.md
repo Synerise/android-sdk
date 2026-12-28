@@ -1,5 +1,25 @@
 # Changelog
 All notable changes to this project will be documented in this file.
+## [6.18.0] - 2026-12-23
+
+### Fixed
+- `Client.authenticateWithTokenPayload(...)` now applies the UUID from the payload immediately, together with the token. Previously it was applied only after the returned call was executed, so in-app messages could be refreshed with the previous account's UUID and the new account's token, and the previous account's cached in-app data could be assigned to the new account.
+
+### Added
+- **AI Assistant** (`com.synerise.sdk.ai.assistant`): the shopper can talk with the Synerise AI Assistant in your app, ask questions and get answers with products and buttons.
+  - `AiAssistant` starts new chats, resumes earlier ones and returns the client's conversations: `startChat`, `resumeChat`, `resumeLastChat`, `getConversations`. `resumeChat` also restores a conversation of the current client from the server when it is not stored on the device. `AiAssistantChatOptions` chooses the assistant and the additional context sent with every turn.
+  - `AiAssistantChat` is a single conversation. It sends messages and button actions as streamed turns, gives the history and the assistant's settings, reports product clicks and sends ratings of the assistant's answers.
+  - `AiAssistantChatListener` receives the assistant's messages and other events of the chat: turn results, state changes, the conversation title and errors.
+  - `AiAssistantMessage` and other models of the conversation: message elements (texts, products and buttons), the history, the conversations and the assistant's settings. `AiAssistantMessage.getRawJson()` returns the message JSON, including fields the SDK does not read.
+  - `AiAssistantChatError` for chat errors. `AiAssistantChatError.fromApiError(ApiError)` reads it from a failed `IApiCall` or `IDataApiCall`.
+  - Chats are stored on the device for 60 days, separately for each client. A chat of another client fails with `CHAT_INVALIDATED` until that client is current again. While Do Not Track is enabled, open chats fail with `CHAT_INVALIDATED` and `AiAssistant` methods with `DO_NOT_TRACK_ENABLED_CHAT_UNAVAILABLE`.
+  - Conversations belong to this app install. With the default cross-device history setting (`AUTHORIZED`) they do not follow a signed-in shopper to the web or another phone, and after reinstalling the app or clearing its data they cannot be opened again, unless Android backup restores the SDK database.
+- `SRInApp.ai.assistant` in the in-app JavaScript API lets overlay and inline in-app messages run AI Assistant chats.
+- `SyneriseSource.AI_ASSISTANT` for URLs and deep links opened from AI Assistant buttons and products. **Note for integrators:** if your `OnInjectorListener.onOpenUrl` / `onDeepLink` ignores sources it does not know, handle `AI_ASSISTANT` too; otherwise AI Assistant buttons and products open nothing.
+
+### Changed
+- Gson 2.11 or higher at runtime. The SDK declares Gson 2.14.0; an app that forces an older Gson fails when the AI Assistant parses a response.
+
 ## [6.17.3] - 2026-12-21
 
 ### Fixed
@@ -8,6 +28,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - In-app message definitions are now also refreshed in the foreground every `maxDefinitionUpdateIntervalLimit` (10 minutes by default), as in the iOS SDK.
+>>>>>>> develop
 
 ## [6.17.2] - 2026-11-30
 
@@ -39,7 +60,6 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - The short retry inside `Client.registerForPush(...)` no longer repeats requests that failed with a final HTTP error (e.g. 400 or 403).
-- A background push registration that is being sent when a newer `Client.registerForPush(...)` or `Client.unregisterForPush()` cancels it is now aborted, so its older data can no longer reach the server after the newer request.
 - `ApiError` now inspects the cause chain of the failure. A network error wrapped in another exception (e.g. the `RuntimeException` produced during session refresh before `Client.registerForPush(...)`) is reported as `ErrorType.NETWORK_ERROR` instead of `ErrorType.UNKNOWN`.
 - A response that was received but could not be parsed (e.g. a captive portal or WAF page instead of JSON) keeps `ErrorType.UNKNOWN` and is now identifiable as `ApiErrorReason.RESPONSE_PARSING_FAILED`.
 - Added improvements to push encryption key generation. Now we always store 2 keys.
